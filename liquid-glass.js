@@ -357,8 +357,9 @@ export function liquidGlass(host, options = {}) {
   // A small, temporary increase in optical blur. Keep the user's finish and
   // frost setting intact, and stop drawing once the transition settles.
   const canHover=matchMedia('(hover:hover)');
-  function hoverFrost(s,over,now){
-   const target=over && !s.down && !opaque.matches ? .06 : 0;
+  const hoverFrost=.10, hoverGlow=.24;
+  function hoverProgress(s,over,now){
+   const target=over && !s.down && !opaque.matches ? 1 : 0;
    if(!target && !s.hoverAmount && !s.hoverTarget)return 0;
    if(reduce.matches || opaque.matches || s.down){
     s.hoverTarget=undefined;
@@ -599,11 +600,11 @@ export function liquidGlass(host, options = {}) {
     const w=s.w*size, h=s.h*(1+(s.amountY||0)*.0575);
     const r=Math.min(s.r*size,w/2,h/2);
     const warp=shapeFlow(s,now,w,h,0);
-    const hover=hoverFrost(s,canHover.matches && !s.down && s.el.matches(':hover:not(:active,:disabled,[aria-disabled=true])'),now);
+    const hover=hoverProgress(s,canHover.matches && !s.down && s.el.matches(':hover:not(:active,:disabled,[aria-disabled=true])'),now);
     if (!s.touch) s.fx=s.fy=0;
     const q={x:s.x-warp[4], y:s.y-warp[5]-1.5*lift, w,h,r,size,warp,
       lift:clamp(lift,0,1.5),dragStrain:warp[3],dragTravel:s.flow?.travel||0,
-      hover,glow:s.touch ? Math.max(hover*4,(lightSystem.matches?1:.92)*glow) : s.el.matches(':active') ? 1 : hover*4};
+      hover,glow:s.touch ? Math.max(hover*hoverGlow,(lightSystem.matches?1:.92)*glow) : s.el.matches(':active') ? 1 : hover*hoverGlow};
     if (lift || warp[3] || warp[4] || warp[5]) {
       const hx=reach(q,1,0), hy=reach(q,0,1);
       const fit=Math.min(1,width/(2*hx),height/(2*hy));
@@ -779,7 +780,7 @@ export function liquidGlass(host, options = {}) {
       gl.uniform1f(u.bright,s.tone);
       gl.uniform1f(u.macInput,macMode ? (lightSystem.matches ? -1 : 1) : 0);
       gl.uniform1f(u.darkSymbols,+dark);
-      gl.uniform4f(u.tuning,1,clamp(config.tint,0,100)/100,Math.min(1,clamp(config.frost,-100,100)/100+q.hover),s.shade);
+      gl.uniform4f(u.tuning,1,clamp(config.tint,0,100)/100,Math.min(1,clamp(config.frost,-100,100)/100+q.hover*hoverFrost),s.shade);
       gl.uniform2f(u.center,q.x,q.y);
       gl.uniform2f(u.halfsize,q.w/2,q.h/2);
       gl.uniform4fv(u.inkBox,s.box);
