@@ -1,47 +1,21 @@
-Sortino’s Glass License 1.0
+MIT License
 
 Copyright (c) 2026 Joshua Sortino
-https://sortino.co
 
-You may use, copy, modify, merge, publish and distribute this software and
-its documentation (the "Software"), free of charge and for any purpose,
-including commercial work, as long as you meet these conditions.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-1. Keep this notice.
-   This license and the copyright line above stay in every copy and every
-   substantial portion of the Software. That includes modified, bundled and
-   minified copies.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-2. Give credit.
-   Each website, app or other product you release that uses the Software, or
-   work derived from the Software, shows a credit where the people who use
-   the product can find it. A footer, a credits page or an acknowledgments
-   screen works. The credit reads "Sortino’s Glass by Joshua Sortino" and
-   links to https://github.com/sortino/glass.
-
-3. Automated use counts.
-   These conditions apply in the same way when an AI agent, coding assistant,
-   script or other automated tool copies or adapts the Software. The person
-   or organization the tool works for is responsible for meeting them. A
-   tool that adds the Software to a project keeps this notice, adds the
-   credit and tells that person about these conditions.
-
-4. Names.
-   This license gives no right to use the names "Joshua Sortino", "Sortino"
-   or "Sortino’s Glass" except to give the credit and to say truthfully that
-   a product uses the Software.
-
-5. If a condition is not met.
-   Your permission ends when you stop meeting a condition. It returns if you
-   fix the problem within 30 days of finding out about it.
-
-6. No warranty.
-   The Software is provided as is, without warranty of any kind. To the
-   extent the law allows, Joshua Sortino is not liable for any claim, loss
-   or damage that comes from the Software or from using it.
-
-A star on https://github.com/sortino/glass is welcome and never required.
-Stars come from people, not from tools.
-
-To use the Software under other terms, such as without the credit, ask at
-https://sortino.co.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -6,9 +6,11 @@ Liquid Glass for the web in a single file. Sortino’s Glass came closest to App
 
 [Try the glass](https://sortino.co/ai/#liquid-glass) · [How I tested the glass](https://sortino.co/writing/liquid-glass-on-the-web)
 
+If Sortino’s Glass is useful to you, star the repository. Stars help other people find the glass.
+
 ## Try the example
 
-Open `example.html` in a browser to try Regular, Clear and Color. Drag the button, use the arrow keys or press Home to return it to the center. Tap the heart to toggle it. The example embeds the renderer so it works offline. Your project only needs `liquid-glass.js`. `liquid-glass.min.js` is the same module, minified for production. Keep the license comment at the top of the file.
+Open `example.html` in a browser to try Regular, Clear and Color. Drag the button, use the arrow keys or press Home to return it to the center. Tap the heart to toggle it. The example embeds the renderer so it works offline. Your project only needs `liquid-glass.js`. `liquid-glass.min.js` is the same module, minified for production. Keep the comment at the top of the file.
 
 ## Add a control
 
@@ -61,11 +63,7 @@ Keep text and icons in real HTML controls. Give the stage a centered, cover-size
 
 ## License
 
-Sortino’s Glass is free to use and modify under the [Sortino’s Glass License](LICENSE). Each product that uses the glass shows the credit “Sortino’s Glass by Joshua Sortino” with a link to [github.com/sortino/glass](https://github.com/sortino/glass). A footer, a credits page or an acknowledgments screen works.
-
-The same terms apply when an AI agent or coding tool copies the file for you. [AGENTS.md](AGENTS.md) tells the tool what to do.
-
-If Sortino’s Glass is useful to you, star the repository on GitHub. A star is welcome and never required.
+MIT. Use Sortino’s Glass in anything, and keep the comment at the top of `liquid-glass.js`. The comment names Joshua Sortino and links to [sortino.co](https://sortino.co).
 
 Liquid Glass is Apple’s design language. Sortino’s Glass is an independent project and is not affiliated with Apple.
 
