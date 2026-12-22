@@ -742,6 +742,8 @@ export function liquidGlass(host, options = {}) {
   function fallback() {
     surface.style.visibility='hidden';
     const colored = config.finish==='color' && !opaque.matches;
+    // Match the Regular finish even before the first frame or after context loss.
+    const light = config.finish==='regular' && lightSystem.matches;
     host.dataset.renderer = colored ? 'css' : 'solid';
     for (const {el} of state) {
       if (colored) {
@@ -749,20 +751,27 @@ export function liquidGlass(host, options = {}) {
         el.style.color = darkInk({light:false},2) ? '#0b0b0b' : '#fff';
         continue;
       }
-      el.style.backgroundColor = ({regular:'#e5e5e5',clear:'#232323',color:'#075bc4'})[config.finish] || '#232323';
-      el.style.color = config.finish==='regular' ? '#111' : 'white';
+      el.style.backgroundColor = light ? '#e5e5e5' : config.finish==='color' ? '#075bc4' : '#232323';
+      el.style.color = light ? '#111' : 'white';
     }
+  }
+  // Setting even an unchanged canvas dimension discards its drawing buffer.
+  function sizeCanvas(canvas,w,h) {
+    if (canvas.width!==w) canvas.width=w;
+    if (canvas.height!==h) canvas.height=h;
   }
   function upload() {
     const w=source.naturalWidth ?? source.width, h=source.naturalHeight ?? source.height;
     if (!w || !h) return false;
     const ratio = Math.min(devicePixelRatio || 1, Math.sqrt(6400000/(width*height)), 4096/Math.max(width,height));
-    surface.width = art.width = Math.max(1, Math.round(width*ratio));
-    surface.height = art.height = Math.max(1, Math.round(height*ratio));
+    sizeCanvas(art,Math.max(1,Math.round(width*ratio)),Math.max(1,Math.round(height*ratio)));
+    sizeCanvas(surface,art.width,art.height);
+    // Clear old pixels before drawing a source with transparent areas.
+    bg.clearRect(0,0,art.width,art.height);
     const scale = Math.max(art.width/w, art.height/h);
     bg.imageSmoothingQuality='high';
     bg.drawImage(source,(art.width-w*scale)/2,(art.height-h*scale)/2,w*scale,h*scale);
-    meter.width=Math.ceil(width/5); meter.height=Math.ceil(height/5);
+    sizeCanvas(meter,Math.ceil(width/5),Math.ceil(height/5));
     sensor.imageSmoothingQuality='high';sensor.drawImage(art,0,0,meter.width,meter.height);
     levels = sensor.getImageData(0,0,meter.width,meter.height).data;
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,art);
@@ -801,8 +810,6 @@ export function liquidGlass(host, options = {}) {
       failed=true;
       return fallback();
     }
-    surface.style.visibility='visible';
-    host.dataset.renderer='webgl';
     const factor=reduce.matches?1:Math.min(1,(now-lastDraw)/96);
     lastDraw=now;
     const material=finishes.indexOf(config.finish);
@@ -848,6 +855,9 @@ export function liquidGlass(host, options = {}) {
       gl.uniform1f(u.glow,q.glow);
       gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     }
+    // Reveal a finished frame. A hidden stage must hide the lens and its shadow too.
+    surface.style.visibility='';
+    host.dataset.renderer='webgl';
   }
   function schedule() { if (!done && !frame && visible && !paused) frame=requestAnimationFrame(draw); }
   function refresh() { layoutDirty=stale=true; failed=false; schedule(); }
@@ -871,7 +881,12 @@ export function liquidGlass(host, options = {}) {
   const view=new IntersectionObserver(entries=>{ visible=entries[entries.length-1].isIntersecting; if(visible) schedule(); });
   view.observe(host);
   on(window,'resize',refresh);
-  on(document,'visibilitychange',()=>{if (document.hidden) cancel(); else schedule();});
+  // A restored tab can have new canvas pixels and new control positions.
+  on(document,'visibilitychange',()=>{
+    if (document.hidden) { cancel(); cancelAnimationFrame(frame); frame=0; }
+    else refresh();
+  });
+  on(window,'pageshow',e=>{if (e.persisted) refresh();});
   on(source,'load',refresh);
   on(source,'error',fallback);
   on(opaque,'change',schedule);
