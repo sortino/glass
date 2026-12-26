@@ -1,0 +1,60 @@
+{
+  "name": "sortino-glass",
+  "version": "1.0.0",
+  "description": "Liquid Glass controls for React and plain JavaScript, rendered over an image or canvas.",
+  "license": "MIT",
+  "author": "Joshua Sortino (https://sortino.co)",
+  "homepage": "https://sortino.co/writing/liquid-glass-on-the-web#react",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sortino/glass.git"
+  },
+  "keywords": [
+    "react",
+    "liquid-glass",
+    "webgl",
+    "refraction",
+    "glass"
+  ],
+  "type": "module",
+  "main": "./react.js",
+  "types": "./react.d.ts",
+  "exports": {
+    ".": {
+      "types": "./react.d.ts",
+      "default": "./react.js"
+    },
+    "./vanilla": {
+      "types": "./vanilla.d.ts",
+      "default": "./liquid-glass.min.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "react.js",
+    "react.d.ts",
+    "vanilla.d.ts",
+    "liquid-glass.min.js"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "playwright": "1.60.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "tsc --noEmit --strict --module nodenext --target es2020 --jsx react-jsx test/types.tsx && node --test test/glass.test.js"
+  }
+}
