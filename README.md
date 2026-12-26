@@ -1,12 +1,14 @@
 # Sortino’s Glass
 
-Liquid Glass for React and plain JavaScript. Drag a button across a photo and watch the image bend at the rim. The label stays sharp because the button is HTML.
+The most accurate Liquid Glass for the browser. Use it with React or plain JavaScript.
+
+Drag a button across a photo and watch the image bend at the rim. The label stays sharp because the button is HTML.
 
 [![Three glass controls over moving light](https://raw.githubusercontent.com/sortino/glass/main/preview.jpg)](https://sortino.co/writing/liquid-glass-on-the-web#react)
 
 [Try the React example](https://sortino.co/writing/liquid-glass-on-the-web#react) · [Try all three finishes](https://sortino.co/ai/#liquid-glass) · [Read the benchmarks](https://sortino.co/writing/liquid-glass-on-the-web)
 
-I compared the renderer with Apple’s Liquid Glass on 2,376 Mac controls and 880 iPhone controls. The average color match was 99.63% on Mac and 98.64% on iPhone.
+Sortino’s Glass came closest to Apple in all 3,256 comparisons. The average color match was 99.63% across 2,376 Mac controls and 98.64% across 880 iPhone controls.
 
 ## React
 
