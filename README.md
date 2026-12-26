@@ -15,7 +15,7 @@ Sortino’s Glass came closest to Apple in all 3,256 comparisons. The average co
 Install the tagged release from GitHub in a React 18 or 19 web app. The package includes TypeScript declarations and uses your app’s copy of React.
 
 ```sh
-npm i github:sortino/glass#v1.0.0
+npm i github:sortino/glass#v1.0.1
 ```
 
 Save this as `Photo.jsx`. Render `<Photo src="/kyoto.webp" />` with an image from your site.
